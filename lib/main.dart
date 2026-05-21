@@ -588,9 +588,9 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
       throw Exception('Sheet load nahi ho payi: ${response.statusCode}');
     }
 
-    final csvRows = const CsvToListConverter(
-      shouldParseNumbers: false,
-    ).convert(utf8.decode(response.bodyBytes));
+    final csvRows = const CsvDecoder(
+      dynamicTyping: false,
+    ).convert(utf8.decode(response.bodyBytes, allowMalformed: true));
     if (csvRows.isEmpty) return [];
 
     final headers = csvRows.first
