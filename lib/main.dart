@@ -18,7 +18,7 @@ class OfficerPortalApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title:
-          'à¤®à¥0à¤†0à¤¨à¤¾0à¤ªà¥0 à¤µà¤¿à¤µà¤°à¤£ à¤œà¤¨à¤ªà¤¦ à¤¬à¤°à¥‡à¤²à¥€',
+          'मु0आ0ना0पु0 विवरण जनपद बरेली',
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFEAF1F8),
@@ -76,7 +76,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     loadData();
   }
 
-  /// Builds complete HTML string for printing â€” no Flutter canvas dependency.
+  /// Builds complete HTML string for printing — no Flutter canvas dependency.
   String _buildPrintHtml(Map<String, String> row) {
     final inactive = isInactive(row);
     final headerColor = inactive ? '#7F1D1D' : '#0F172A';
@@ -85,40 +85,40 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     final statusText = inactive ? 'INACTIVE' : 'ACTIVE';
 
     final pay = payForRow(row, forPdf: true);
-    final jaati = getValue(row, 'à¤œà¤¾à¤¤à¤¿');
-    final upjaati = getValue(row, 'à¤‰à¤ªà¤œà¤¾à¤¤à¤¿');
+    final jaati = getValue(row, 'जाति');
+    final upjaati = getValue(row, 'उपजाति');
     final jaatiDisplay = [jaati, upjaati].where(hasValue).join(' / ');
 
     // Dashboard cards
     final cards = [
-      ['à¤¬à¥ˆà¤œ à¤¨à¤‚0', getValue(row, 'à¤¬à¥ˆà¤œ à¤¨à¤‚0')],
+      ['बैज नं0', getValue(row, 'बैज नं0')],
       ['E.HRMS', getValue(row, 'E.HRMS')],
       [
-        'à¤ªà¤¿à¤¤à¤¾ à¤•à¤¾ à¤¨à¤¾à¤®',
-        getValue(row, 'à¤ªà¤¿à¤¤à¤¾ à¤•à¤¾ à¤¨à¤¾à¤®'),
+        'पिता का नाम',
+        getValue(row, 'पिता का नाम'),
       ],
       [
-        'à¤œà¤¾à¤¤à¤¿ / à¤‰à¤ªà¤œà¤¾à¤¤à¤¿',
+        'जाति / उपजाति',
         jaatiDisplay.isNotEmpty ? jaatiDisplay : '-',
       ],
-      ['à¤œà¤¨à¥à¤®à¤¤à¤¿à¤¥à¤¿', getValue(row, 'à¤œà¤¨à¥à¤®à¤¤à¤¿à¤¥à¤¿')],
+      ['जन्मतिथि', getValue(row, 'जन्मतिथि')],
       [
-        'à¤­à¤°à¥à¤¤à¥€ à¤¤à¤¿à¤¥à¤¿',
-        getValue(row, 'à¤­à¤°à¥à¤¤à¥€ à¤¤à¤¿à¤¥à¤¿'),
+        'भर्ती तिथि',
+        getValue(row, 'भर्ती तिथि'),
       ],
       [
-        'à¤ªà¤¦à¥‹à¤¨à¥à¤¨à¤¤à¤¿ à¤¤à¤¿à¤¥à¤¿',
-        getValue(row, 'à¤®à¥0à¤†0 à¤ªà¤¦à¥‹à¤¨à¥à¤¨à¤¤à¤¿'),
+        'पदोन्नति तिथि',
+        getValue(row, 'मु0आ0 पदोन्नति'),
       ],
       [
-        'à¤œà¤¨à¤ªà¤¦ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿ à¤¤à¤¿à¤¥à¤¿',
+        'जनपद नियुक्ति तिथि',
         getJanpadNiyuktiDate(row),
       ],
-      ['à¤—à¥ƒà¤¹ à¤œà¤¨à¤ªà¤¦', getValue(row, 'à¤—à¥ƒà¤¹ à¤œà¤¨à¤ªà¤¦')],
-      ['à¤¯à¥‹à¤—à¥à¤¯à¤¤à¤¾', getValue(row, 'à¤¯à¥‹à¤—à¥à¤¯à¤¤à¤¾')],
+      ['गृह जनपद', getValue(row, 'गृह जनपद')],
+      ['योग्यता', getValue(row, 'योग्यता')],
       [
-        'à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£',
-        getValue(row, 'à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£'),
+        'अन्य विवरण',
+        getValue(row, 'अन्य विवरण'),
       ],
     ];
 
@@ -133,26 +133,26 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
         )
         .join('');
 
-    // à¤ªà¤¤à¤¾ â€” full width card
+    // पता — full width card
     final pataHtml =
         '''
       <div class="card card-wide">
-        <div class="card-label">à¤ªà¤¤à¤¾</div>
-        <div class="card-value">${getValue(row, 'à¤ªà¤¤à¤¾')}</div>
+        <div class="card-label">पता</div>
+        <div class="card-value">${getValue(row, 'पता')}</div>
       </div>''';
 
-    // à¤µà¥‡à¤¤à¤¨ à¤µà¤¿à¤µà¤°à¤£
+    // वेतन विवरण
     final payHtml =
         '''
       <div class="section">
-        <div class="section-title">ðŸ’° à¤µà¥‡à¤¤à¤¨ à¤µà¤¿à¤µà¤°à¤£</div>
+        <div class="section-title">💰 वेतन विवरण</div>
         <table class="info-table"><tr>
-          <td><span class="lbl">à¤®à¥‚à¤² à¤µà¥‡à¤¤à¤¨</span><br><b>${pay.basicPay}</b></td>
-          <td><span class="lbl">à¤µà¤¾à¤°à¥à¤·à¤¿à¤• à¤µà¥‡à¤¤à¤¨ à¤µà¥ƒà¤¦à¥à¤§à¤¿ à¤®à¤¾à¤¹</span><br><b>${pay.incrementMonth}</b></td>
+          <td><span class="lbl">मूल वेतन</span><br><b>${pay.basicPay}</b></td>
+          <td><span class="lbl">वार्षिक वेतन वृद्धि माह</span><br><b>${pay.incrementMonth}</b></td>
         </tr></table>
       </div>''';
 
-    // à¤¸à¥‡à¤µà¤¾ à¤µà¤¿à¤µà¤°à¤£
+    // सेवा विवरण
     final serviceEntries = serviceEntriesFor(row);
     final serviceRows = serviceEntries
         .map(
@@ -163,16 +163,16 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     final serviceHtml =
         '''
       <div class="section">
-        <div class="section-title">ðŸ† à¤¸à¥‡à¤µà¤¾ / à¤ªà¥à¤°à¤¸à¥à¤•à¤¾à¤° / à¤¦à¤£à¥à¤¡ à¤µà¤¿à¤µà¤°à¤£</div>
+        <div class="section-title">🏆 सेवा / पुरस्कार / दण्ड विवरण</div>
         <table class="info-table">$serviceRows</table>
       </div>''';
 
-    // à¤ªà¥‚à¤°à¥à¤µ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿
+    // पूर्व नियुक्ति
     final postings = splitLines(
-      getValue(row, 'à¤ªà¥‚à¤°à¥à¤µ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿à¤¯à¤¾à¤'),
+      getValue(row, 'पूर्व नियुक्तियाँ'),
     );
-    final fromDates = splitLines(getValue(row, 'à¤•à¤¬ à¤¸à¥‡'));
-    final toDates = splitLines(getValue(row, 'à¤•à¤¬ à¤¤à¤•'));
+    final fromDates = splitLines(getValue(row, 'कब से'));
+    final toDates = splitLines(getValue(row, 'कब तक'));
     final maxRows = [
       postings.length,
       fromDates.length,
@@ -193,15 +193,15 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
       postingHtml =
           '''
         <div class="section">
-          <div class="section-title">ðŸ“‹ à¤ªà¥‚à¤°à¥à¤µ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿ à¤µà¤¿à¤µà¤°à¤£</div>
+          <div class="section-title">📋 पूर्व नियुक्ति विवरण</div>
           <table class="data-table">
-            <thead><tr><th>à¤ªà¥‚à¤°à¥à¤µ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿à¤¯à¤¾à¤</th><th>à¤•à¤¬ à¤¸à¥‡</th><th>à¤•à¤¬ à¤¤à¤•</th></tr></thead>
+            <thead><tr><th>पूर्व नियुक्तियाँ</th><th>कब से</th><th>कब तक</th></tr></thead>
             <tbody>$rows</tbody>
           </table>
         </div>''';
     }
 
-    // à¤¸à¥à¤¥à¤¾à¤¨à¤¾à¤¨à¥à¤¤à¤°à¤£
+    // स्थानान्तरण
     final transfers = matchingTransfers(row);
     String transferHtml = '';
     if (transfers.isNotEmpty) {
@@ -210,20 +210,20 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
             (t) =>
                 '''
         <tr>
-          <td>${getValue(t, 'à¤†à¤¦à¥‡à¤¶ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤µ à¤¦à¤¿à¤¨à¤¾à¤‚à¤•')}</td>
-          <td>${getValue(t, 'à¤ªà¤¤à¥à¤°à¤¾à¤µà¤²à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾')}</td>
-          <td>${getValue(t, 'à¤•à¤¹à¤¾à¤ à¤¸à¥‡')}</td>
-          <td>${getValue(t, 'à¤•à¤¹à¤¾à¤ à¤•à¥‹')}</td>
-          <td>${getValue(t, 'à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£')}</td>
+          <td>${getValue(t, 'आदेश संख्या व दिनांक')}</td>
+          <td>${getValue(t, 'पत्रावली संख्या')}</td>
+          <td>${getValue(t, 'कहाँ से')}</td>
+          <td>${getValue(t, 'कहाँ को')}</td>
+          <td>${getValue(t, 'अन्य विवरण')}</td>
         </tr>''',
           )
           .join('');
       transferHtml =
           '''
         <div class="section">
-          <div class="section-title">ðŸ”„ à¤¸à¥à¤¥à¤¾à¤¨à¤¾à¤¨à¥à¤¤à¤°à¤£ à¤µà¤¿à¤µà¤°à¤£</div>
+          <div class="section-title">🔄 स्थानान्तरण विवरण</div>
           <table class="data-table">
-            <thead><tr><th>à¤†à¤¦à¥‡à¤¶ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤µ à¤¦à¤¿à¤¨à¤¾à¤‚à¤•</th><th>à¤ªà¤¤à¥à¤°à¤¾à¤µà¤²à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾</th><th>à¤•à¤¹à¤¾à¤ à¤¸à¥‡</th><th>à¤•à¤¹à¤¾à¤ à¤•à¥‹</th><th>à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£</th></tr></thead>
+            <thead><tr><th>आदेश संख्या व दिनांक</th><th>पत्रावली संख्या</th><th>कहाँ से</th><th>कहाँ को</th><th>अन्य विवरण</th></tr></thead>
             <tbody>$tRows</tbody>
           </table>
         </div>''';
@@ -236,24 +236,24 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
       final hRows = hobs
           .map((h) {
             final ok = isHobMarkedOk(h);
-            final mark = ok ? 'âœ”' : 'âœ˜';
+            final mark = ok ? '✔' : '✘';
             final rowColor = ok ? '#E8FFF3' : '#FFF1F2';
             return '''
           <tr style="background:$rowColor">
             <td style="color:${ok ? '#16A34A' : '#DC2626'};font-weight:900">$mark</td>
             <td>${h[hobYearKey] ?? '-'}</td>
-            <td>${getValue(h, 'à¤à¤šà¤“à¤¬à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾')}</td>
-            <td>${getValue(h, 'à¤¦à¤¿à¤¨à¤¾à¤‚à¤•')}</td>
-            <td>${getValue(h, 'à¤µà¤¿à¤µà¤°à¤£')}</td>
+            <td>${getValue(h, 'एचओबी संख्या')}</td>
+            <td>${getValue(h, 'दिनांक')}</td>
+            <td>${getValue(h, 'विवरण')}</td>
           </tr>''';
           })
           .join('');
       hobHtml =
           '''
         <div class="section">
-          <div class="section-title">âœ… HOB 2025 / HOB 2026 à¤µà¤¿à¤µà¤°à¤£</div>
+          <div class="section-title">✅ HOB 2025 / HOB 2026 विवरण</div>
           <table class="data-table">
-            <thead><tr><th>à¤®à¤¾à¤°à¥à¤•</th><th>à¤¶à¥€à¤Ÿ</th><th>à¤à¤šà¤“à¤¬à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾</th><th>à¤¦à¤¿à¤¨à¤¾à¤‚à¤•</th><th>à¤µà¤¿à¤µà¤°à¤£</th></tr></thead>
+            <thead><tr><th>मार्क</th><th>शीट</th><th>एचओबी संख्या</th><th>दिनांक</th><th>विवरण</th></tr></thead>
             <tbody>$hRows</tbody>
           </table>
         </div>''';
@@ -263,7 +263,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
 <html>
 <head>
 <meta charset="UTF-8">
-<title>à¤®à¥0à¤†0à¤¨à¤¾0à¤ªà¥0 à¤µà¤¿à¤µà¤°à¤£</title>
+<title>मु0आ0ना0पु0 विवरण</title>
 <style>
   @page { size: A4 portrait; margin: 10mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -301,11 +301,11 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
   <div class="header">
     <div style="display:flex;justify-content:space-between;align-items:flex-start">
       <div>
-        <div class="name">${getValue(row, 'à¤¨à¤¾à¤®')}</div>
-        <div class="sub">${getValue(row, 'à¤ªà¤¦')} &nbsp;|&nbsp; PNO: ${getValue(row, 'à¤ªà¥€à¤à¤¨à¤“')}</div>
+        <div class="name">${getValue(row, 'नाम')}</div>
+        <div class="sub">${getValue(row, 'पद')} &nbsp;|&nbsp; PNO: ${getValue(row, 'पीएनओ')}</div>
         <div class="badge">$statusText</div>
       </div>
-      <div style="font-size:10px;color:#E0E7FF;text-align:right">à¤®à¥0à¤†0à¤¨à¤¾0à¤ªà¥0 à¤µà¤¿à¤µà¤°à¤£<br>à¤œà¤¨à¤ªà¤¦ à¤¬à¤°à¥‡à¤²à¥€</div>
+      <div style="font-size:10px;color:#E0E7FF;text-align:right">मु0आ0ना0पु0 विवरण<br>जनपद बरेली</div>
     </div>
     <div class="cards">
       $cardHtml
@@ -351,84 +351,84 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
 
   String getValue(Map<String, String> row, String key) {
     final aliases = {
-      'à¤ªà¥€à¤à¤¨à¤“': [
-        'à¤ªà¥€à¤à¤¨à¤“',
-        'à¤ªà¥€0à¤à¤¨0à¤“',
+      'पीएनओ': [
+        'पीएनओ',
+        'पी0एन0ओ',
         'PNO',
-        'à¤ªà¥€.à¤à¤¨.à¤“.',
+        'पी.एन.ओ.',
       ],
-      'à¤¬à¥ˆà¤œ à¤¨à¤‚0': [
-        'à¤¬à¥ˆà¤œ à¤¨à¤‚0',
-        'à¤¬à¥ˆà¤œ',
-        'à¤¬à¥ˆà¤œ à¤¨à¤‚à¥¦',
-        'à¤¬à¥ˆà¤œ à¤¸à¤‚à¤–à¥à¤¯à¤¾',
+      'बैज नं0': [
+        'बैज नं0',
+        'बैज',
+        'बैज नं०',
+        'बैज संख्या',
       ],
-      'E.HRMS': ['E.HRMS', 'EHRMS', 'à¤ˆ-à¤à¤šà¤†à¤°à¤à¤®à¤à¤¸'],
-      'à¤­à¤°à¥à¤¤à¥€ à¤¤à¤¿à¤¥à¤¿': [
-        'à¤­à¤°à¥à¤¤à¥€ à¤¤à¤¿à¤¥à¤¿',
-        'à¤­à¤°à¥à¤¤à¥€ à¤¤à¤¿à¤¥à¥€',
+      'E.HRMS': ['E.HRMS', 'EHRMS', 'ई-एचआरएमएस'],
+      'भर्ती तिथि': [
+        'भर्ती तिथि',
+        'भर्ती तिथी',
       ],
-      'à¤œà¤¨à¥à¤®à¤¤à¤¿à¤¥à¤¿': [
-        'à¤œà¤¨à¥à¤®à¤¤à¤¿à¤¥à¤¿',
-        'à¤œà¤¨à¥à¤®à¤¤à¤¿à¤¤à¤¿à¤¥à¤¿',
-        'à¤œà¤¨à¥à¤® à¤¤à¤¿à¤¥à¤¿',
+      'जन्मतिथि': [
+        'जन्मतिथि',
+        'जन्मतितिथि',
+        'जन्म तिथि',
         'DOB',
         'dob',
       ],
-      'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡à¤‚ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿': [
-        'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡à¤‚ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿',
-        'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡à¤‚ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿ à¤¤à¤¿à¤¥à¤¿',
-        'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡à¤‚ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿ à¤•à¥€ à¤¤à¤¿à¤¥à¤¿',
-        'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿',
-        'à¤œà¤¨à¤ªà¤¦ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿',
-        'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡à¤‚ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿ à¤¦à¤¿à¤¨à¤¾à¤‚à¤•',
+      'जनपद में नियुक्ति': [
+        'जनपद में नियुक्ति',
+        'जनपद में नियुक्ति तिथि',
+        'जनपद में नियुक्ति की तिथि',
+        'जनपद मे नियुक्ति',
+        'जनपद नियुक्ति',
+        'जनपद में नियुक्ति दिनांक',
       ],
-      'à¤¨à¤—à¤¦ à¤ªà¥à¤°à¥‚à¤·à¥à¤•à¤¾à¤°': [
-        'à¤¨à¤—à¤¦ à¤ªà¥à¤°à¥‚à¤·à¥à¤•à¤¾à¤°',
-        'à¤¨à¤—à¤¦ à¤ªà¥à¤°à¤¸à¥à¤•à¤¾à¤°',
+      'नगद पुरूष्कार': [
+        'नगद पुरूष्कार',
+        'नगद पुरस्कार',
       ],
-      'à¤ªà¤¦à¤•/à¤ªà¥à¤°à¥‚à¤·à¥à¤•à¤¾à¤°': [
-        'à¤ªà¤¦à¤•/à¤ªà¥à¤°à¥‚à¤·à¥à¤•à¤¾à¤°',
-        'à¤ªà¤¦à¤•/à¤ªà¥à¤°à¤¸à¥à¤•à¤¾à¤°',
+      'पदक/पुरूष्कार': [
+        'पदक/पुरूष्कार',
+        'पदक/पुरस्कार',
       ],
-      'à¤›à¥à¤¦à¥à¤° à¤¦à¤£à¥à¤¡': [
-        'à¤›à¥à¤¦à¥à¤° à¤¦à¤£à¥à¤¡',
-        'à¤•à¥à¤·à¥à¤¦à¥à¤° à¤¦à¤£à¥à¤¡',
+      'छुद्र दण्ड': [
+        'छुद्र दण्ड',
+        'क्षुद्र दण्ड',
       ],
-      'à¤®0à¤†0 à¤•à¤¾ à¤¨à¤¾à¤®': [
-        'à¤®0à¤†0 à¤•à¤¾ à¤¨à¤¾à¤®',
-        'à¤®0à¤†0  à¤•à¤¾ à¤¨à¤¾à¤®',
-        'à¤¨à¤¾à¤®',
+      'म0आ0 का नाम': [
+        'म0आ0 का नाम',
+        'म0आ0  का नाम',
+        'नाम',
       ],
-      'à¤†à¤¦à¥‡à¤¶ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤µ à¤¦à¤¿à¤¨à¤¾à¤‚à¤•': [
-        'à¤†à¤¦à¥‡à¤¶ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤µ à¤¦à¤¿à¤¨à¤¾à¤‚à¤•',
+      'आदेश संख्या व दिनांक': [
+        'आदेश संख्या व दिनांक',
       ],
-      'à¤ªà¤¤à¥à¤°à¤¾à¤µà¤²à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾': [
-        'à¤ªà¤¤à¥à¤°à¤¾à¤µà¤²à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾',
+      'पत्रावली संख्या': [
+        'पत्रावली संख्या',
       ],
-      'à¤•à¤¹à¤¾à¤ à¤¸à¥‡': ['à¤•à¤¹à¤¾à¤ à¤¸à¥‡', 'à¤•à¤¹à¤¾à¤‚ à¤¸à¥‡'],
-      'à¤•à¤¹à¤¾à¤ à¤•à¥‹': ['à¤•à¤¹à¤¾à¤ à¤•à¥‹', 'à¤•à¤¹à¤¾à¤‚ à¤•à¥‹'],
-      'à¤à¤šà¤“à¤¬à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾': [
-        'à¤à¤šà¤“à¤¬à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾',
-        'à¤à¤š0à¤“0à¤¬à¥€0 à¤¸à¤‚à¤–à¥à¤¯à¤¾',
+      'कहाँ से': ['कहाँ से', 'कहां से'],
+      'कहाँ को': ['कहाँ को', 'कहां को'],
+      'एचओबी संख्या': [
+        'एचओबी संख्या',
+        'एच0ओ0बी0 संख्या',
       ],
-      'à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£': ['à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£'],
-      'à¤®à¤¾à¤°à¥à¤•': [
-        'à¤®à¤¾à¤°à¥à¤•',
+      'अन्य विवरण': ['अन्य विवरण'],
+      'मार्क': [
+        'मार्क',
         'Mark',
         'mark',
-        'à¤¸à¥à¤¥à¤¿à¤¤à¤¿',
+        'स्थिति',
       ],
-      'à¤®à¥‚à¤² à¤µà¥‡à¤¤à¤¨': [
-        'à¤®à¥‚à¤² à¤µà¥‡à¤¤à¤¨',
-        'à¤®à¥‚à¤²à¤µà¥‡à¤¤à¤¨',
+      'मूल वेतन': [
+        'मूल वेतन',
+        'मूलवेतन',
         'Basic Pay',
         'basic pay',
       ],
-      'à¤µà¤¾à¤°à¥à¤·à¤¿à¤• à¤µà¥‡à¤¤à¤¨ à¤µà¥ƒà¤¦à¥à¤§à¤¿ à¤®à¤¾à¤¹': [
-        'à¤µà¤¾à¤°à¥à¤·à¤¿à¤• à¤µà¥‡à¤¤à¤¨ à¤µà¥ƒà¤¦à¥à¤§à¤¿ à¤®à¤¾à¤¹',
-        'à¤µà¥‡à¤¤à¤¨ à¤µà¥ƒà¤¦à¥à¤§à¤¿ à¤®à¤¾à¤¹',
-        'à¤µà¤¾à¤°à¥à¤·à¤¿à¤• à¤µà¥‡à¤¤à¤¨ à¤µà¥ƒà¤¦à¥à¤§à¤¿',
+      'वार्षिक वेतन वृद्धि माह': [
+        'वार्षिक वेतन वृद्धि माह',
+        'वेतन वृद्धि माह',
+        'वार्षिक वेतन वृद्धि',
         'increment month',
         'Increment Month',
       ],
@@ -451,7 +451,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     int fallbackIndex,
   ) {
     final val = getValue(bpRow, key);
-    if (val != '-' && val != 'à¤¨à¤¿à¤²') return val;
+    if (val != '-' && val != 'निल') return val;
     final fallbackVal = bpRow['__index_$fallbackIndex'];
     if (fallbackVal != null && fallbackVal != '-') return fallbackVal;
     return '-';
@@ -461,24 +461,24 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     Map<String, String> row, {
     required bool forPdf,
   }) {
-    final pno = normalizeId(getValue(row, 'à¤ªà¥€à¤à¤¨à¤“'));
+    final pno = normalizeId(getValue(row, 'पीएनओ'));
     var bpRecord = basicPayMap[pno];
     if (bpRecord == null && pno.length > 6) {
       bpRecord = basicPayMap[pno.substring(pno.length - 8)];
     }
-    final empty = forPdf ? '-' : 'à¤¨à¤¿à¤²';
+    final empty = forPdf ? '-' : 'निल';
     if (bpRecord == null) {
       return (basicPay: empty, incrementMonth: empty);
     }
-    var basic = getBasicPayValue(bpRecord, 'à¤®à¥‚à¤² à¤µà¥‡à¤¤à¤¨', 5);
+    var basic = getBasicPayValue(bpRecord, 'मूल वेतन', 5);
     var inc = getBasicPayValue(
       bpRecord,
-      'à¤µà¤¾à¤°à¥à¤·à¤¿à¤• à¤µà¥‡à¤¤à¤¨ à¤µà¥ƒà¤¦à¥à¤§à¤¿ à¤®à¤¾à¤¹',
+      'वार्षिक वेतन वृद्धि माह',
       6,
     );
     if (forPdf) {
-      if (basic == 'à¤¨à¤¿à¤²') basic = '-';
-      if (inc == 'à¤¨à¤¿à¤²') inc = '-';
+      if (basic == 'निल') basic = '-';
+      if (inc == 'निल') inc = '-';
     }
     return (basicPay: basic, incrementMonth: inc);
   }
@@ -486,7 +486,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
   String getJanpadNiyuktiDate(Map<String, String> row) {
     final direct = getValue(
       row,
-      'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡à¤‚ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿',
+      'जनपद में नियुक्ति',
     );
     if (hasValue(direct)) return direct;
 
@@ -495,8 +495,8 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
       final value = entry.value.trim();
 
       if (value.isEmpty || value == '-') continue;
-      if (key.contains('à¤œà¤¨à¤ªà¤¦') &&
-          key.contains('à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤')) {
+      if (key.contains('जनपद') &&
+          key.contains('नियुक्त')) {
         return value;
       }
     }
@@ -506,13 +506,13 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
   bool hasValue(String value) => value.trim().isNotEmpty && value.trim() != '-';
 
   bool isHobMarkedOk(Map<String, String> hob) {
-    final mark = getValue(hob, 'à¤®à¤¾à¤°à¥à¤•').trim().toLowerCase();
+    final mark = getValue(hob, 'मार्क').trim().toLowerCase();
     return mark == '1' ||
         mark == 'true' ||
         mark == 'yes' ||
         mark == 'y' ||
-        mark == 'âœ“' ||
-        mark == 'âœ”';
+        mark == '✓' ||
+        mark == '✔';
   }
 
   List<String> splitLines(String value) {
@@ -533,7 +533,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     for (final key in keys) {
       final value = getValue(row, key);
       if (showEmpty || hasValue(value)) {
-        result.add(MapEntry(key, hasValue(value) ? value : 'à¤¨à¤¿à¤²'));
+        result.add(MapEntry(key, hasValue(value) ? value : 'निल'));
       }
     }
     return result;
@@ -541,14 +541,14 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
 
   List<MapEntry<String, String>> personalEntriesFor(Map<String, String> row) =>
       entriesForKeys(row, [
-        'à¤ªà¤¿à¤¤à¤¾ à¤•à¤¾ à¤¨à¤¾à¤®',
-        'à¤¨à¤¾à¤®à¤¿à¤¨à¥€ à¤•à¤¾ à¤¨à¤¾à¤®/à¤¸à¤®à¥à¤¬à¤¨à¥à¤§',
-        'à¤œà¤¾à¤¤à¤¿',
-        'à¤‰à¤ªà¤œà¤¾à¤¤à¤¿',
-        'à¤—à¥ƒà¤¹ à¤œà¤¨à¤ªà¤¦',
-        'à¤ªà¤¤à¤¾',
-        'à¤¯à¥‹à¤—à¥à¤¯à¤¤à¤¾',
-        'à¤®à¥‹à¤¬à¤¾à¤ˆà¤² à¤¨à¤‚0',
+        'पिता का नाम',
+        'नामिनी का नाम/सम्बन्ध',
+        'जाति',
+        'उपजाति',
+        'गृह जनपद',
+        'पता',
+        'योग्यता',
+        'मोबाईल नं0',
       ]);
 
   List<MapEntry<String, String>> payEntriesFor(
@@ -557,9 +557,9 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
   }) {
     final pay = payForRow(row, forPdf: forPdf);
     return [
-      MapEntry('à¤®à¥‚à¤² à¤µà¥‡à¤¤à¤¨', pay.basicPay),
+      MapEntry('मूल वेतन', pay.basicPay),
       MapEntry(
-        'à¤µà¤¾à¤°à¥à¤·à¤¿à¤• à¤µà¥‡à¤¤à¤¨ à¤µà¥ƒà¤¦à¥à¤§à¤¿ à¤®à¤¾à¤¹',
+        'वार्षिक वेतन वृद्धि माह',
         pay.incrementMonth,
       ),
     ];
@@ -567,15 +567,15 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
 
   List<MapEntry<String, String>> serviceEntriesFor(Map<String, String> row) =>
       entriesForKeys(row, [
-        'à¤…à¤­à¤¿à¤¯à¥‹à¤—',
-        'à¤œà¤¨à¤ªà¤¦ à¤®à¥‡à¤‚ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿',
-        'à¤°à¤¿à¤®à¤¾à¤°à¥à¤•',
-        'à¤²à¤˜à¥ à¤¦à¤£à¥à¤¡',
-        'à¤›à¥à¤¦à¥à¤° à¤¦à¤£à¥à¤¡',
-        'à¤¸à¤¤à¥à¤¯à¤¨à¤¿à¤·à¥à¤ à¤¾',
-        'à¤¨à¤—à¤¦ à¤ªà¥à¤°à¥‚à¤·à¥à¤•à¤¾à¤°',
-        'à¤—à¥à¤¡ à¤à¤¨à¥à¤Ÿà¥à¤°à¥€',
-        'à¤ªà¤¦à¤•/à¤ªà¥à¤°à¥‚à¤·à¥à¤•à¤¾à¤°',
+        'अभियोग',
+        'जनपद में नियुक्ति',
+        'रिमार्क',
+        'लघु दण्ड',
+        'छुद्र दण्ड',
+        'सत्यनिष्ठा',
+        'नगद पुरूष्कार',
+        'गुड एन्ट्री',
+        'पदक/पुरूष्कार',
       ], showEmpty: true);
 
   Future<List<Map<String, String>>> fetchSheetRecords({
@@ -647,7 +647,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
 
       final tempTransferMap = <String, List<Map<String, String>>>{};
       for (final t in transfers) {
-        final pno = normalizeId(getValue(t, 'à¤ªà¥€à¤à¤¨à¤“'));
+        final pno = normalizeId(getValue(t, 'पीएनओ'));
         if (pno.isNotEmpty) {
           tempTransferMap.putIfAbsent(pno, () => []).add(t);
         }
@@ -655,7 +655,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
 
       final tempHobMap = <String, List<Map<String, String>>>{};
       for (final h in tempHobs) {
-        final pno = normalizeId(getValue(h, 'à¤ªà¥€à¤à¤¨à¤“'));
+        final pno = normalizeId(getValue(h, 'पीएनओ'));
         if (pno.isNotEmpty) {
           tempHobMap.putIfAbsent(pno, () => []).add(h);
         }
@@ -663,7 +663,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
 
       final tempBasicPayMap = <String, Map<String, String>>{};
       for (final bp in basicPay) {
-        String pno = normalizeId(getValue(bp, 'à¤ªà¥€à¤à¤¨à¤“'));
+        String pno = normalizeId(getValue(bp, 'पीएनओ'));
         if (pno.isEmpty || pno == '-') {
           pno = normalizeId(bp['__index_1'] ?? '');
         }
@@ -705,14 +705,14 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     final matches = allRecords.where((record) {
       final pno = getValue(
         record,
-        'à¤ªà¥€à¤à¤¨à¤“',
+        'पीएनओ',
       ).replaceAll(RegExp(r'\s+'), '').toLowerCase();
       final batch = getValue(
         record,
-        'à¤¬à¥ˆà¤œ à¤¨à¤‚0',
+        'बैज नं0',
       ).replaceAll(RegExp(r'\s+'), '').toLowerCase();
-      final name = getValue(record, 'à¤¨à¤¾à¤®').toLowerCase();
-      final post = getValue(record, 'à¤ªà¤¦').toLowerCase();
+      final name = getValue(record, 'नाम').toLowerCase();
+      final post = getValue(record, 'पद').toLowerCase();
 
       if (pno.contains(q)) return true;
       if (batch.contains(q)) return true;
@@ -731,12 +731,12 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
   bool isInactive(Map<String, String> row) => row[sourceKey] == 'EXTRA';
 
   List<Map<String, String>> matchingTransfers(Map<String, String> row) {
-    final pno = normalizeId(getValue(row, 'à¤ªà¥€à¤à¤¨à¤“'));
+    final pno = normalizeId(getValue(row, 'पीएनओ'));
     return transferMap[pno] ?? [];
   }
 
   List<Map<String, String>> matchingHobRows(Map<String, String> row) {
-    final pno = normalizeId(getValue(row, 'à¤ªà¥€à¤à¤¨à¤“'));
+    final pno = normalizeId(getValue(row, 'पीएनओ'));
     return hobMap[pno] ?? [];
   }
 
@@ -754,7 +754,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'à¤²à¥‹à¤¡ à¤•à¤°à¤¨à¥‡ à¤®à¥‡à¤‚ à¤¤à¥à¤°à¥à¤Ÿà¤¿: $errorMessage',
+                'लोड करने में त्रुटि: $errorMessage',
                 style: const TextStyle(color: Colors.red),
               ),
               const SizedBox(height: 10),
@@ -762,7 +762,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
                 onPressed: loadData,
                 icon: const Icon(Icons.refresh),
                 label: const Text(
-                  'à¤ªà¥à¤¨à¤ƒ à¤ªà¥à¤°à¤¯à¤¾à¤¸ à¤•à¤°à¥‡à¤‚',
+                  'पुनः प्रयास करें',
                 ),
               ),
             ],
@@ -791,8 +791,8 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
                   ? Center(
                       child: Text(
                         hasSearched
-                            ? 'à¤¦à¤°à¥à¤œ à¤µà¤¿à¤µà¤°à¤£ à¤¸à¥‡ à¤•à¥‹à¤ˆ à¤°à¤¿à¤•à¥‰à¤°à¥à¤¡ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾'
-                            : 'à¤¸à¤°à¥à¤š à¤¬à¥‰à¤•à¥à¤¸ à¤®à¥‡à¤‚ à¤¨à¤¾à¤®, PNO à¤¯à¤¾ à¤¬à¥ˆà¤œ à¤¨à¤‚à¤¬à¤° à¤¡à¤¾à¤²à¥‡à¤‚',
+                            ? 'दर्ज विवरण से कोई रिकॉर्ड नहीं मिला'
+                            : 'सर्च बॉक्स में नाम, PNO या बैज नंबर डालें',
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -860,14 +860,14 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
       backgroundColor: const Color(0xFF0B1220),
       foregroundColor: Colors.white,
       title: const Text(
-        'à¤®à¥0à¤†0à¤¨à¤¾0à¤ªà¥0 à¤µà¤¿à¤µà¤°à¤£ à¤œà¤¨à¤ªà¤¦ à¤¬à¤°à¥‡à¤²à¥€',
+        'मु0आ0ना0पु0 विवरण जनपद बरेली',
         style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 0.8),
       ),
       actions: [
         TextButton.icon(
           onPressed: selectedRecord == null ? null : _browserPrint,
           icon: const Icon(Icons.local_printshop_outlined, size: 20),
-          label: const Text('à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ'),
+          label: const Text('प्रिंट'),
           style: TextButton.styleFrom(foregroundColor: Colors.white),
         ),
         IconButton(onPressed: loadData, icon: const Icon(Icons.refresh)),
@@ -911,7 +911,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
             ),
             decoration: InputDecoration(
               hintText:
-                  'PNO, à¤¬à¥ˆà¤œ à¤¨à¤‚0 à¤¯à¤¾ à¤¨à¤¾à¤® à¤¦à¤°à¥à¤œ à¤•à¤°à¥‡à¤‚ (à¤œà¥ˆà¤¸à¥‡: 1095 à¤¯à¤¾ à¤…à¤®à¤¿à¤¤)...',
+                  'PNO, बैज नं0 या नाम दर्ज करें (जैसे: 1095 या अमित)...',
               hintStyle: const TextStyle(color: Color(0xFF64748B)),
               prefixIcon: const Icon(Icons.search, color: Color(0xFF2563EB)),
               suffixIcon: searchController.text.isEmpty
@@ -943,7 +943,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
               onPressed: () => searchRecord(searchController.text),
               icon: const Icon(Icons.manage_search),
               label: const Text(
-                'à¤–à¥‹à¤œà¥‡à¤‚',
+                'खोजें',
                 style: TextStyle(fontWeight: FontWeight.w900),
               ),
               style: FilledButton.styleFrom(
@@ -990,7 +990,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
           Padding(
             padding: const EdgeInsets.only(left: 4, bottom: 6),
             child: Text(
-              'à¤®à¤¿à¤²à¥‡-à¤œà¥à¤²à¤¤à¥‡ à¤ªà¤°à¤¿à¤£à¤¾à¤® (${searchResults.length}) - à¤•à¤¿à¤¸à¥€ à¤à¤• à¤•à¥‹ à¤šà¥à¤¨à¥‡à¤‚:',
+              'मिले-जुलते परिणाम (${searchResults.length}) - किसी एक को चुनें:',
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
@@ -1006,10 +1006,10 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
               itemBuilder: (context, index) {
                 final record = searchResults[index];
                 final isSelected = selectedRecord == record;
-                final pnoStr = getValue(record, 'à¤ªà¥€à¤à¤¨à¤“');
-                final badgeStr = getValue(record, 'à¤¬à¥ˆà¤œ à¤¨à¤‚0');
+                final pnoStr = getValue(record, 'पीएनओ');
+                final badgeStr = getValue(record, 'बैज नं0');
                 final displayText =
-                    '${getValue(record, 'à¤¨à¤¾à¤®')} (PNO: $pnoStr | à¤¬à¥ˆà¤œ: $badgeStr)';
+                    '${getValue(record, 'नाम')} (PNO: $pnoStr | बैज: $badgeStr)';
 
                 return GestureDetector(
                   onTap: () {
@@ -1070,7 +1070,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
       buildProfileDashboard(row, forPrint: forPrint),
       SizedBox(height: gap),
       buildInfoGrid(
-        title: 'à¤µà¥‡à¤¤à¤¨ à¤µà¤¿à¤µà¤°à¤£',
+        title: 'वेतन विवरण',
         icon: Icons.account_balance_wallet,
         color: const Color(0xFFE11D48),
         entries: payEntries,
@@ -1079,7 +1079,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
       SizedBox(height: gap),
       buildInfoGrid(
         title:
-            'à¤¸à¥‡à¤µà¤¾ / à¤ªà¥à¤°à¤¸à¥à¤•à¤¾à¤° / à¤¦à¤£à¥à¤¡ à¤µà¤¿à¤µà¤°à¤£',
+            'सेवा / पुरस्कार / दण्ड विवरण',
         icon: Icons.workspace_premium,
         color: const Color(0xFF16A34A),
         entries: serviceEntries,
@@ -1106,7 +1106,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
               onPressed: _browserPrint,
               icon: const Icon(Icons.print, size: 18),
               label: const Text(
-                'à¤ªà¥à¤°à¤¿à¤‚à¤Ÿ à¤•à¤°à¥‡à¤‚',
+                'प्रिंट करें',
                 style: TextStyle(fontWeight: FontWeight.w900),
               ),
               style: FilledButton.styleFrom(
@@ -1132,14 +1132,14 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     Map<String, String> row, {
     required bool forPrint,
   }) {
-    final jaati = getValue(row, 'à¤œà¤¾à¤¤à¤¿');
-    final upjaati = getValue(row, 'à¤‰à¤ªà¤œà¤¾à¤¤à¤¿');
+    final jaati = getValue(row, 'जाति');
+    final upjaati = getValue(row, 'उपजाति');
     final jaatiDisplay = [jaati, upjaati].where((v) => hasValue(v)).join(' / ');
 
     return [
       dashboardMiniCard(
-        'à¤¬à¥ˆà¤œ à¤¨à¤‚0',
-        getValue(row, 'à¤¬à¥ˆà¤œ à¤¨à¤‚0'),
+        'बैज नं0',
+        getValue(row, 'बैज नं0'),
         Icons.badge,
         const Color(0xFF22C55E),
         forPrint: forPrint,
@@ -1152,65 +1152,65 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤ªà¤¿à¤¤à¤¾ à¤•à¤¾ à¤¨à¤¾à¤®',
-        getValue(row, 'à¤ªà¤¿à¤¤à¤¾ à¤•à¤¾ à¤¨à¤¾à¤®'),
+        'पिता का नाम',
+        getValue(row, 'पिता का नाम'),
         Icons.family_restroom,
         const Color(0xFF0369A1),
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤œà¤¾à¤¤à¤¿ / à¤‰à¤ªà¤œà¤¾à¤¤à¤¿',
+        'जाति / उपजाति',
         jaatiDisplay.isNotEmpty ? jaatiDisplay : '-',
         Icons.groups,
         const Color(0xFF7C3AED),
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤œà¤¨à¥à¤®à¤¤à¤¿à¤¥à¤¿',
-        getValue(row, 'à¤œà¤¨à¥à¤®à¤¤à¤¿à¤¥à¤¿'),
+        'जन्मतिथि',
+        getValue(row, 'जन्मतिथि'),
         Icons.cake,
         const Color(0xFFF59E0B),
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤­à¤°à¥à¤¤à¥€ à¤¤à¤¿à¤¥à¤¿',
-        getValue(row, 'à¤­à¤°à¥à¤¤à¥€ à¤¤à¤¿à¤¥à¤¿'),
+        'भर्ती तिथि',
+        getValue(row, 'भर्ती तिथि'),
         Icons.event_available,
         const Color(0xFF06B6D4),
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤ªà¤¦à¥‹à¤¨à¥à¤¨à¤¤à¤¿ à¤¤à¤¿à¤¥à¤¿',
-        getValue(row, 'à¤®à¥0à¤†0 à¤ªà¤¦à¥‹à¤¨à¥à¤¨à¤¤à¤¿'),
+        'पदोन्नति तिथि',
+        getValue(row, 'मु0आ0 पदोन्नति'),
         Icons.trending_up,
         const Color(0xFFEC4899),
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤œà¤¨à¤ªà¤¦ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿ à¤¤à¤¿à¤¥à¤¿',
+        'जनपद नियुक्ति तिथि',
         getJanpadNiyuktiDate(row),
         Icons.location_city,
         const Color(0xFF14B8A6),
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤—à¥ƒà¤¹ à¤œà¤¨à¤ªà¤¦',
-        getValue(row, 'à¤—à¥ƒà¤¹ à¤œà¤¨à¤ªà¤¦'),
+        'गृह जनपद',
+        getValue(row, 'गृह जनपद'),
         Icons.location_on,
         const Color(0xFFEF4444),
         forPrint: forPrint,
       ),
       dashboardMiniCard(
-        'à¤ªà¤¤à¤¾',
-        getValue(row, 'à¤ªà¤¤à¤¾'),
+        'पता',
+        getValue(row, 'पता'),
         Icons.home,
         const Color(0xFF92400E),
         forPrint: forPrint,
         wide: true,
       ),
       dashboardMiniCard(
-        'à¤¯à¥‹à¤—à¥à¤¯à¤¤à¤¾',
-        getValue(row, 'à¤¯à¥‹à¤—à¥à¤¯à¤¤à¤¾'),
+        'योग्यता',
+        getValue(row, 'योग्यता'),
         Icons.school,
         const Color(0xFF065F46),
         forPrint: forPrint,
@@ -1277,7 +1277,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      getValue(row, 'à¤¨à¤¾à¤®'),
+                      getValue(row, 'नाम'),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -1288,7 +1288,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
                     ),
                     SizedBox(height: forPrint ? 2 : 4),
                     Text(
-                      '${getValue(row, 'à¤ªà¤¦')}  |  PNO: ${getValue(row, 'à¤ªà¥€à¤à¤¨à¤“')}',
+                      '${getValue(row, 'पद')}  |  PNO: ${getValue(row, 'पीएनओ')}',
                       style: TextStyle(
                         color: const Color(0xFFE0E7FF),
                         fontSize: forPrint ? 11 : 13,
@@ -1523,10 +1523,10 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
     bool forPrint = false,
   }) {
     final postings = splitLines(
-      getValue(row, 'à¤ªà¥‚à¤°à¥à¤µ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿à¤¯à¤¾à¤'),
+      getValue(row, 'पूर्व नियुक्तियाँ'),
     );
-    final fromDates = splitLines(getValue(row, 'à¤•à¤¬ à¤¸à¥‡'));
-    final toDates = splitLines(getValue(row, 'à¤•à¤¬ à¤¤à¤•'));
+    final fromDates = splitLines(getValue(row, 'कब से'));
+    final toDates = splitLines(getValue(row, 'कब तक'));
     final maxRows = [
       postings.length,
       fromDates.length,
@@ -1540,7 +1540,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           sectionHeader(
-            'à¤ªà¥‚à¤°à¥à¤µ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿ à¤µà¤¿à¤µà¤°à¤£',
+            'पूर्व नियुक्ति विवरण',
             Icons.account_tree,
             const Color(0xFF2563EB),
             forPrint: forPrint,
@@ -1559,11 +1559,11 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
               columns: const [
                 DataColumn(
                   label: Text(
-                    'à¤ªà¥‚à¤°à¥à¤µ à¤¨à¤¿à¤¯à¥à¤•à¥à¤¤à¤¿à¤¯à¤¾à¤',
+                    'पूर्व नियुक्तियाँ',
                   ),
                 ),
-                DataColumn(label: Text('à¤•à¤¬ à¤¸à¥‡')),
-                DataColumn(label: Text('à¤•à¤¬ à¤¤à¤•')),
+                DataColumn(label: Text('कब से')),
+                DataColumn(label: Text('कब तक')),
               ],
               rows: [
                 for (int i = 0; i < maxRows; i++)
@@ -1597,7 +1597,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           sectionHeader(
-            'à¤¸à¥à¤¥à¤¾à¤¨à¤¾à¤¨à¥à¤¤à¤°à¤£ à¤µà¤¿à¤µà¤°à¤£',
+            'स्थानान्तरण विवरण',
             Icons.swap_horiz,
             const Color(0xFFEA580C),
             forPrint: forPrint,
@@ -1605,7 +1605,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
           SizedBox(height: forPrint ? 5 : 10),
           if (transfers.isEmpty)
             Text(
-              'à¤‡à¤¸ PNO à¤ªà¤° à¤•à¥‹à¤ˆ à¤¸à¥à¤¥à¤¾à¤¨à¤¾à¤¨à¥à¤¤à¤°à¤£ à¤µà¤¿à¤µà¤°à¤£ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾',
+              'इस PNO पर कोई स्थानान्तरण विवरण नहीं मिला',
               style: TextStyle(
                 color: const Color(0xFF9A3412),
                 fontSize: forPrint ? 11 : 13,
@@ -1628,15 +1628,15 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
                 columns: const [
                   DataColumn(
                     label: Text(
-                      'à¤†à¤¦à¥‡à¤¶ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤µ à¤¦à¤¿à¤¨à¤¾à¤‚à¤•',
+                      'आदेश संख्या व दिनांक',
                     ),
                   ),
                   DataColumn(
-                    label: Text('à¤ªà¤¤à¥à¤°à¤¾à¤µà¤²à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾'),
+                    label: Text('पत्रावली संख्या'),
                   ),
-                  DataColumn(label: Text('à¤•à¤¹à¤¾à¤ à¤¸à¥‡')),
-                  DataColumn(label: Text('à¤•à¤¹à¤¾à¤ à¤•à¥‹')),
-                  DataColumn(label: Text('à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£')),
+                  DataColumn(label: Text('कहाँ से')),
+                  DataColumn(label: Text('कहाँ को')),
+                  DataColumn(label: Text('अन्य विवरण')),
                 ],
                 rows: [
                   for (final transfer in transfers)
@@ -1645,27 +1645,27 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
                         oneLineCell(
                           getValue(
                             transfer,
-                            'à¤†à¤¦à¥‡à¤¶ à¤¸à¤‚à¤–à¥à¤¯à¤¾ à¤µ à¤¦à¤¿à¤¨à¤¾à¤‚à¤•',
+                            'आदेश संख्या व दिनांक',
                           ),
                           360,
                         ),
                         oneLineCell(
                           getValue(
                             transfer,
-                            'à¤ªà¤¤à¥à¤°à¤¾à¤µà¤²à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾',
+                            'पत्रावली संख्या',
                           ),
                           110,
                         ),
                         oneLineCell(
-                          getValue(transfer, 'à¤•à¤¹à¤¾à¤ à¤¸à¥‡'),
+                          getValue(transfer, 'कहाँ से'),
                           130,
                         ),
                         oneLineCell(
-                          getValue(transfer, 'à¤•à¤¹à¤¾à¤ à¤•à¥‹'),
+                          getValue(transfer, 'कहाँ को'),
                           170,
                         ),
                         oneLineCell(
-                          getValue(transfer, 'à¤…à¤¨à¥à¤¯ à¤µà¤¿à¤µà¤°à¤£'),
+                          getValue(transfer, 'अन्य विवरण'),
                           220,
                         ),
                       ],
@@ -1691,7 +1691,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           sectionHeader(
-            'HOB 2025 / HOB 2026 à¤µà¤¿à¤µà¤°à¤£',
+            'HOB 2025 / HOB 2026 विवरण',
             Icons.fact_check,
             const Color(0xFF059669),
             forPrint: forPrint,
@@ -1708,11 +1708,11 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
               horizontalMargin: 10,
               border: TableBorder.all(color: const Color(0xFFDCE7F5)),
               columns: const [
-                DataColumn(label: Text('à¤®à¤¾à¤°à¥à¤•')),
-                DataColumn(label: Text('à¤¶à¥€à¤Ÿ')),
-                DataColumn(label: Text('à¤à¤šà¤“à¤¬à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾')),
-                DataColumn(label: Text('à¤¦à¤¿à¤¨à¤¾à¤‚à¤•')),
-                DataColumn(label: Text('à¤µà¤¿à¤µà¤°à¤£')),
+                DataColumn(label: Text('मार्क')),
+                DataColumn(label: Text('शीट')),
+                DataColumn(label: Text('एचओबी संख्या')),
+                DataColumn(label: Text('दिनांक')),
+                DataColumn(label: Text('विवरण')),
               ],
               rows: [
                 for (final hob in hobs)
@@ -1726,11 +1726,11 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
                       markCell(isHobMarkedOk(hob)),
                       oneLineCell(hob[hobYearKey] ?? '-', 78),
                       oneLineCell(
-                        getValue(hob, 'à¤à¤šà¤“à¤¬à¥€ à¤¸à¤‚à¤–à¥à¤¯à¤¾'),
+                        getValue(hob, 'एचओबी संख्या'),
                         95,
                       ),
-                      oneLineCell(getValue(hob, 'à¤¦à¤¿à¤¨à¤¾à¤‚à¤•'), 95),
-                      oneLineCell(getValue(hob, 'à¤µà¤¿à¤µà¤°à¤£'), 610),
+                      oneLineCell(getValue(hob, 'दिनांक'), 95),
+                      oneLineCell(getValue(hob, 'विवरण'), 610),
                     ],
                   ),
               ],
@@ -1749,7 +1749,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           sectionHeader(
-            'HOB 2025 / HOB 2026 à¤µà¤¿à¤µà¤°à¤£',
+            'HOB 2025 / HOB 2026 विवरण',
             Icons.fact_check,
             const Color(0xFFDC2626),
             forPrint: forPrint,
@@ -1764,7 +1764,7 @@ class _OfficerPortalScreenState extends State<OfficerPortalScreen> {
               ),
               SizedBox(width: 10),
               Text(
-                'à¤‡à¤¸ PNO à¤ªà¤° à¤•à¥‹à¤ˆ HOB à¤µà¤¿à¤µà¤°à¤£ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾',
+                'इस PNO पर कोई HOB विवरण नहीं मिला',
                 style: TextStyle(
                   color: Color(0xFF991B1B),
                   fontSize: 13,
